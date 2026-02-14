@@ -1,0 +1,17 @@
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/crash.log
+**/crash.*.log
+**/*.tfvars
+
+# Keys (never commit)
+id_rsa
+id_rsa.pub
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

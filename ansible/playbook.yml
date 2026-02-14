@@ -1,0 +1,36 @@
+---
+- name: Configure Developer VM (Java + Maven)
+  hosts: dev
+  become: true
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Java (OpenJDK 17)
+      apt:
+        name: openjdk-17-jdk
+        state: present
+
+    - name: Install Maven
+      apt:
+        name: maven
+        state: present
+
+    - name: Verify Java version
+      command: java -version
+      register: java_ver
+      changed_when: false
+
+    - name: Show Java version
+      debug:
+        var: java_ver.stderr_lines
+
+    - name: Verify Maven version
+      command: mvn -version
+      register: mvn_ver
+      changed_when: false
+
+    - name: Show Maven version
+      debug:
+        var: mvn_ver.stdout_lines
